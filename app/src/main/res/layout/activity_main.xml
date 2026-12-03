@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:padding="20dp">
+
+  <LinearLayout android:orientation="vertical"
+      android:layout_width="match_parent" android:layout_height="wrap_content">
+
+    <TextView android:text="MouseSnap – Nắn tâm 100%"
+        android:textSize="20sp" android:textStyle="bold"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"/>
+
+    <Button android:id="@+id/btnShizuku" android:text="1. Cấp quyền Shizuku"
+        android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+    <Button android:id="@+id/btnAccessibility" android:text="2. Bật Accessibility Service"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"/>
+
+    <Switch android:id="@+id/switchOn" android:text="BẬT nắn tâm"
+        android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+    <TextView android:text="Góc snap (0 = tắt, càng cao càng thẳng)"
+        android:layout_marginTop="12dp"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    <com.google.android.material.slider.Slider
+        android:id="@+id/sliderAngle"
+        android:valueFrom="0" android:valueTo="89" android:stepSize="15"
+        android:value="45"
+        android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+    <TextView android:text="Bán kính hít tâm (px)"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    <com.google.android.material.slider.Slider
+        android:id="@+id/sliderStick"
+        android:valueFrom="0" android:valueTo="50" android:stepSize="1"
+        android:value="10"
+        android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+    <TextView android:text="Lực nắn (%)"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    <com.google.android.material.slider.Slider
+        android:id="@+id/sliderStrength"
+        android:valueFrom="0" android:valueTo="100" android:stepSize="5"
+        android:value="85"
+        android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+  </LinearLayout>
+</ScrollView>
