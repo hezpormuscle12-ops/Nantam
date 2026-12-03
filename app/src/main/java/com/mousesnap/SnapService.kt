@@ -13,6 +13,7 @@ import rikka.shizuku.Shizuku.UserServiceArgs
 class SnapService : Service() {
 
     private var userSvc: IMouseSnapService? = null
+    private var args: UserServiceArgs? = null
 
     private val conn = object : ServiceConnection {
         override fun onServiceConnected(n: ComponentName?, b: IBinder?) {
@@ -30,9 +31,10 @@ class SnapService : Service() {
     }
 
     private fun bindShizuku() {
-        val args = UserServiceArgs(ComponentName(this, MouseSnapUserService::class.java))
+        val a = UserServiceArgs(ComponentName(this, MouseSnapUserService::class.java))
             .daemon(false).processNameSuffix("snap").debuggable(BuildConfig.DEBUG)
-        Shizuku.bindUserService(args, conn)
+        args = a
+        Shizuku.bindUserService(a, conn)
     }
 
     private fun buildNotif(): Notification {
@@ -64,7 +66,4 @@ class SnapService : Service() {
     override fun onBind(i: Intent?) = null
 
     override fun onDestroy() {
-        runCatching { Shizuku.unbindUserService(conn, true) }
-        super.onDestroy()
-    }
-}
+        args?.let { runCatching { Shizuku.unbindUserService(it, conn, true) } }
