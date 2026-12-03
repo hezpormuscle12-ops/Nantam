@@ -4,6 +4,7 @@ import android.hardware.input.InputManager
 import android.os.IBinder
 import android.os.SystemClock
 import android.view.InputDevice
+import android.view.InputEvent
 import android.view.MotionEvent
 
 /**
@@ -11,7 +12,10 @@ import android.view.MotionEvent
  */
 class MouseSnapUserService : IMouseSnapService.Stub() {
 
-    private val im: InputManager = InputManager.getInstance()
+    private val im: Any = InputManager::class.java.getMethod("getInstance").invoke(null)!!
+    private val injectMethod = InputManager::class.java.getMethod(
+        "injectInputEvent", InputEvent::class.java, Int::class.javaPrimitiveType
+    )
 
     override fun startEngine() { Engine.enabled = true }
     override fun stopEngine() { Engine.enabled = false; Engine.reset() }
@@ -32,7 +36,7 @@ class MouseSnapUserService : IMouseSnapService.Stub() {
         val now = SystemClock.uptimeMillis()
         val ev = MotionEvent.obtain(now, now, MotionEvent.ACTION_MOVE, dx, dy, 0)
         ev.source = InputDevice.SOURCE_MOUSE
-        im.injectInputEvent(ev, InputManager.INJECT_INPUT_EVENT_MODE_ASYNC)
+        injectMethod.invoke(im, ev, 0)
         ev.recycle()
     }
 
