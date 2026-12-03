@@ -67,3 +67,9 @@ class SnapService : Service() {
 
     override fun onDestroy() {
         args?.let { runCatching { Shizuku.unbindUserService(it, conn, true) } }
+
+
+                super.onDestroy()
+    }
+}
+    
