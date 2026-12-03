@@ -1,3 +1,4 @@
+
 name: Build APK
 on:
   push:
@@ -13,7 +14,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
       - name: Build debug
         run: |
           chmod +x gradlew
