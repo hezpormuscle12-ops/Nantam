@@ -1,6 +1,7 @@
 package com.mousesnap
 
 import android.app.Application
+import android.content.Intent
 import android.content.pm.PackageManager
 import rikka.shizuku.Shizuku
 
